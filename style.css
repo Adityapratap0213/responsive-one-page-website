@@ -1,0 +1,176 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Enables smooth scrolling */
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.8;
+    color: #333;
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec); /* Good overall background gradient for a fresh, creative feel */
+}
+
+/* Section Styles */
+.section {
+    padding: 100px 40px;
+    text-align: center;
+    min-height: 100vh; /* Ensures sections fill viewport for scrolling demo */
+    border-bottom: 1px solid #eee; /* Subtle dividers */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(240, 244, 248, 0.5)); /* Light overlay gradient for sections */
+}
+
+.section:nth-child(odd) {
+    background: linear-gradient(180deg, rgba(217, 226, 236, 0.8), rgba(200, 210, 220, 0.5)); /* Alternating gradient for visual interest */
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+h1, h2 {
+    margin-bottom: 30px;
+    font-weight: 600;
+    color: #222;
+}
+
+/* Sticky Navigation Bar */
+.navbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff; /* Solid white for minimalism */
+    padding: 20px 40px;
+    border-bottom: 1px solid #eee; /* Subtle border instead of shadow */
+    z-index: 1000;
+}
+
+.brand {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #333;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    padding: 10px 0;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #333; /* Simple color darken on hover */
+    border-bottom: 2px solid #333; /* Underline effect */
+}
+
+/* Hamburger Menu (Hidden by Default) */
+.nav-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+}
+
+.hamburger span {
+    width: 100%;
+    height: 2px;
+    background-color: #666;
+    transition: all 0.3s;
+}
+
+/* Mobile Styles (Under 768px) */
+@media (max-width: 767px) {
+    .navbar {
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: none; /* Hide links initially */
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out; /* Fade animation */
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+
+    .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .hamburger {
+        display: flex; /* Show hamburger on mobile */
+    }
+
+    /* Toggle Menu Visibility */
+    .nav-toggle:checked ~ .nav-links {
+        display: flex;
+        opacity: 1;
+    }
+
+    /* Animate Hamburger to 'X' */
+    .nav-toggle:checked + .hamburger span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-toggle:checked + .hamburger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle:checked + .hamburger span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    .section {
+        padding: 80px 20px;
+    }
+}
+
+/* Tablet and Desktop Adjustments (768px and Up) */
+@media (min-width: 768px) {
+    .nav-links {
+        display: flex !important; /* Always show full menu */
+    }
+
+    .hamburger {
+        display: none; /* Hide hamburger */
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    border-top: 1px solid #eee;
+    background: linear-gradient(180deg, #f0f4f8, #d9e2ec); /* Matching gradient for consistency */
+}
